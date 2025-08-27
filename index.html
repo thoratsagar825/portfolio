@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Sagar Machhindra Thorat | Portfolio</title>
+    <meta name="description"
+        content="Portfolio of Sagar Machhindra Thorat — IT student with skills in Web Development, SQL, and Core Java." />
+    <meta property="og:title" content="Sagar Machhindra Thorat | Portfolio">
+    <meta property="og:description"
+        content="IT student skilled in Web Development (HTML, CSS, JS), SQL, and Core Java. Projects: YOLOv8 Intelligent Weapon Detection, Real-Time Display Watch." />
+    <meta name="theme-color" content="#0ea5e9" />
+    <style>
+        :root {
+            --bg: #0b1220;
+            /* page background */
+            --panel: #0f172a;
+            /* card background */
+            --muted: #94a3b8;
+            /* secondary text */
+            --text: #e2e8f0;
+            /* primary text */
+            --accent: #38bdf8;
+            /* accents */
+            --accent-2: #22d3ee;
+            /* gradient */
+            --ring: rgba(56, 189, 248, .35);
+            --border: #1e293b;
+        }
+
+        * {
+            box-sizing: border-box
+        }
+
+        html,
+        body {
+            height: 100%
+        }
+
+        body {
+            margin: 0;
+            font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Noto Sans, Ubuntu, Cantarell, Helvetica Neue, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+            background: radial-gradient(1200px 600px at 80% -10%, rgba(56, 189, 248, .08), transparent 60%),
+                radial-gradient(900px 600px at 10% -10%, rgba(34, 211, 238, .08), transparent 60%),
+                var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        a {
+            color: var(--accent);
+            text-decoration: none
+        }
+
+        a:hover {
+            text-decoration: underline
+        }
+
+        .container {
+            width: min(1100px, 92%);
+            margin-inline: auto;
+        }
+
+        /* Header */
+        header {
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            backdrop-filter: blur(8px);
+            background: linear-gradient(to bottom, rgba(11, 18, 32, .8), rgba(11, 18, 32, .35));
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-photo {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 2px solid var(--accent);
+        }
+
+        .nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 12px 0
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: .75rem
+        }
+
+        .avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            color: #001018
+        }
+
+        .brand h1 {
+            font-size: 1.05rem;
+            margin: 0
+        }
+
+        .links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .75rem
+        }
+
+        .chip {
+            border: 1px solid var(--border);
+            padding: .45rem .7rem;
+            border-radius: 999px;
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            background: rgba(15, 23, 42, .6)
+        }
+
+        .chip:hover {
+            box-shadow: 0 0 0 3px var(--ring)
+        }
+
+        /* Hero */
+        .hero {
+            padding: 56px 0 28px;
+        }
+
+        .hero h2 {
+            font-size: clamp(1.6rem, 2.3vw, 2.2rem);
+            margin: 0 0 .4rem;
+            letter-spacing: .2px
+        }
+
+        .subtitle {
+            color: var(--muted);
+            margin-top: .25rem;
+        }
+
+        .badges {
+            display: flex;
+            gap: .6rem;
+            flex-wrap: wrap;
+            margin-top: 1rem
+        }
+
+        .badge {
+            font-size: .9rem;
+            border: 1px solid var(--border);
+            padding: .35rem .65rem;
+            border-radius: 999px;
+            color: #cbe7ff;
+            background: rgba(56, 189, 248, .08)
+        }
+
+        /* Grid sections */
+        section {
+            padding: 28px 0
+        }
+
+        .grid {
+            display: grid;
+            gap: 16px
+        }
+
+        @media (min-width: 850px) {
+            .grid {
+                grid-template-columns: 1.05fr 1fr
+            }
+        }
+
+        /* Cards */
+        .card {
+            background: linear-gradient(180deg, rgba(15, 23, 42, .9), rgba(15, 23, 42, .75));
+            border: 1px solid var(--border);
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 8px 30px rgba(2, 8, 23, .35)
+        }
+
+        .card h3 {
+            margin: 0 0 .6rem;
+            font-size: 1.1rem
+        }
+
+        .card p {
+            margin: .25rem 0
+        }
+
+        .list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: grid;
+            gap: .6rem
+        }
+
+        .list li {
+            padding: .55rem .7rem;
+            background: rgba(148, 163, 184, .07);
+            border: 1px solid var(--border);
+            border-radius: 12px
+        }
+
+        /* Timeline style for Education & Experience */
+        .timeline {
+            position: relative;
+            padding-left: 18px;
+        }
+
+        .timeline::before {
+            content: "";
+            position: absolute;
+            left: 6px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(var(--accent), transparent)
+        }
+
+        .entry {
+            position: relative;
+            margin-bottom: 14px;
+        }
+
+        .entry::marker {
+            content: ""
+        }
+
+        .dot {
+            position: absolute;
+            left: -2px;
+            top: .4rem;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--accent)
+        }
+
+        .entry h4 {
+            margin: .15rem 0 .2rem;
+            font-size: 1rem
+        }
+
+        .entry .meta {
+            color: var(--muted);
+            font-size: .95rem
+        }
+
+        /* Projects */
+        .projects {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px
+        }
+
+        @media (min-width:700px) {
+            .projects {
+                grid-template-columns: repeat(2, 1fr)
+            }
+        }
+
+        .project {
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            overflow: hidden;
+            background: rgba(15, 23, 42, .75)
+        }
+
+        .project .thumb {
+            height: 148px;
+            background: linear-gradient(135deg, rgba(56, 189, 248, .2), rgba(34, 211, 238, .1));
+            display: grid;
+            place-items: center;
+            font-weight: 700;
+            letter-spacing: .5px
+        }
+
+        .project .body {
+            padding: 14px
+        }
+
+        .project h4 {
+            margin: .15rem 0 .4rem;
+            font-size: 1.05rem
+        }
+
+        .project .tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: .4rem;
+            margin-top: .35rem
+        }
+
+        .tag {
+            font-size: .8rem;
+            padding: .25rem .5rem;
+            border: 1px solid var(--border);
+            border-radius: 999px;
+            color: #bfefff;
+            background: rgba(56, 189, 248, .08)
+        }
+
+        /* Footer */
+        footer {
+            padding: 28px 0 48px;
+            color: var(--muted);
+            text-align: center
+        }
+
+        .cta-row {
+            display: flex;
+            gap: .6rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: .5rem;
+            border: 1px solid var(--border);
+            background: rgba(15, 23, 42, .6);
+            padding: .6rem .9rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: 600
+        }
+
+        .btn:hover {
+            box-shadow: 0 0 0 3px var(--ring);
+            text-decoration: none
+        }
+
+        /* Skip link for accessibility */
+        .skip {
+            position: absolute;
+            left: -1000px;
+            top: auto;
+            width: 1px;
+            height: 1px;
+            overflow: hidden
+        }
+
+        .skip:focus {
+            position: static;
+            width: auto;
+            height: auto;
+            padding: .25rem .5rem;
+            background: #111827;
+            border-radius: 8px
+        }
+
+        /* Print styles */
+        @media print {
+
+            header,
+            .cta-row,
+            .project .thumb {
+                display: none !important
+            }
+
+            body {
+                background: white;
+                color: #111
+            }
+
+            .card,
+            .project {
+                border-color: #ccc;
+                box-shadow: none
+            }
+
+            a {
+                color: #0645ad;
+                text-decoration: underline
+            }
+        }
+
+        @media (max-width: 600px) {
+            .nav {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+
+            .brand {
+                width: 100%;
+                justify-content: center;
+                margin-bottom: .5rem;
+            }
+
+            .links {
+                justify-content: center;
+            }
+
+            .hero {
+                padding: 30px 10px;
+                text-align: center;
+            }
+
+            .subtitle {
+                font-size: .9rem;
+            }
+
+            .card {
+                padding: 14px;
+            }
+
+            .project .body {
+                padding: 10px;
+            }
+
+            .project h4 {
+                font-size: .95rem;
+            }
+
+            .list li {
+                font-size: .85rem;
+            }
+
+            footer {
+                font-size: .8rem;
+            }
+
+            header .nav {
+                flex-direction: column;
+                align-items: center;
+                gap: 0.5rem;
+                padding: 0.5rem;
+            }
+
+            header .brand {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+                text-align: center;
+            }
+
+            header .brand h1 {
+                font-size: 1.2rem;
+                margin-top: 0.4rem;
+            }
+
+            header .links {
+                display: flex;
+                flex-wrap: wrap;
+                justify-content: center;
+                gap: 0.4rem;
+            }
+
+            header .links a.chip {
+                font-size: 0.85rem;
+                padding: 6px 10px;
+            }
+
+            .profile-photo {
+                width: 64px;
+                /* slightly bigger on mobile */
+                height: 64px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header>
+        <div class="container nav" role="navigation" aria-label="Primary">
+            <div class="brand">
+                <!-- Profile photo -->
+                <img src="assets/self.jpg" alt="Sagar Machhindra Thorat" class="profile-photo" />
+                <h1>Sagar Thorat</h1>
+            </div>
+            <nav class="links">
+                <a class="chip" href="#about">About</a>
+                <a class="chip" href="#education">Education</a>
+                <a class="chip" href="#skills">Skills</a>
+                <a class="chip" href="#experience">Experience</a>
+                <a class="chip" href="#projects">Projects</a>
+                <a class="chip" href="#certifications">Certifications</a>
+                <a class="chip" href="#contact">Contact</a>
+            </nav>
+        </div>
+
+        </div>
+
+    </header>
+
+    <main id="main" class="container">
+        <!-- Hero -->
+        <section class="hero" id="about">
+            <h2>Information Technology Student • Web Development</h2>
+            <p class="subtitle">A highly motivated and detail‑oriented IT student with a strong foundation in web
+                development technologies, SQL, and Core Java. Seeking an opportunity to apply technical skills and
+                problem‑solving abilities to contribute to innovative projects while enhancing best practices.</p>
+            <div class="badges" aria-label="Quick facts">
+                <span class="badge">HTML</span>
+                <span class="badge">CSS</span>
+                <span class="badge">JavaScript</span>
+                <span class="badge">SQL</span>
+                <span class="badge">Core Java</span>
+                <span class="badge">Flask Basics</span>
+            </div>
+        </section>
+
+        <!-- 2-col grid -->
+        <section class="grid">
+            <!-- Left column -->
+            <article class="card" id="education">
+                <h3>Education</h3>
+                <div class="timeline">
+                    <div class="entry">
+                        <span class="dot" aria-hidden="true"></span>
+                        <h4>B.E. in Information Technology</h4>
+                        <p class="meta">SND College of Engineering & Research Centre, Yeola — <strong>Class of
+                                2025</strong></p>
+                    </div>
+                    <div class="entry">
+                        <span class="dot" aria-hidden="true"></span>
+                        <h4>HSC (12th) — 80.33%</h4>
+                        <p class="meta">Sant Bahinabai Jr. College, Shivoor — 2021</p>
+                    </div>
+                    <div class="entry">
+                        <span class="dot" aria-hidden="true"></span>
+                        <h4>SSC (10th) — 72.80%</h4>
+                        <p class="meta">Anant Vidyalay, Janephal — 2019</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card" id="skills">
+                <h3>Skills & Proficiencies</h3>
+                <ul class="list" aria-label="Skills list">
+                    <li>Web: HTML5, CSS (responsive design, Flexbox/Grid), basic JavaScript</li>
+                    <li>Backend/DB: SQL, SQL Databases</li>
+                    <li>Programming: Core Java, Python (basics)</li>
+                    <li>Frameworks/Tools: Flask (beginner), Git & GitHub</li>
+                </ul>
+            </article>
+
+            <!-- Right column -->
+            <article class="card" id="experience">
+                <h3>Experience</h3>
+                <div class="timeline">
+                    <div class="entry">
+                        <span class="dot" aria-hidden="true"></span>
+                        <h4>Web Development Intern</h4>
+                        <p class="meta">Humming Byte Technologies Pvt. Ltd. — Dec 2023 to Jan 2024</p>
+                        <p>Collaborated on user‑friendly web applications under the mentorship of <em>Mr. Ramesh
+                                Yadav</em>. Learned project workflows, code reviews, and fundamentals of responsive UI
+                            development.</p>
+                    </div>
+                </div>
+            </article>
+
+            <article class="card" id="projects">
+                <h3>Projects</h3>
+                <div class="projects">
+                    <div class="project">
+                        <div class="thumb">YOLOv8 • Real‑Time</div>
+                        <div class="body">
+                            <h4>Intelligent Weapon Detection System</h4>
+                            <p>Python‑based system with HTML/CSS/JS frontend using Flask. Extends static image analysis
+                                to multimodal, real‑time surveillance for security scenarios.</p>
+                            <div class="tags">
+                                <span class="tag">Python</span>
+                                <span class="tag">YOLOv8</span>
+                                <span class="tag">Flask</span>
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">JavaScript</span>
+                            </div>
+                            <p style="margin-top:.5rem">
+                                <a href="https://github.com/thoratsagar825" target="_blank" rel="noopener">View on
+                                    GitHub ↗</a>
+                            </p>
+                        </div>
+                    </div>
+                    <div class="project">
+                        <div class="thumb">JS • UI</div>
+                        <div class="body">
+                            <h4>Real‑Time Display Watch</h4>
+                            <p>A dynamic digital clock built with HTML, CSS, and JavaScript that updates every second
+                                for an accurate and visually appealing display.</p>
+                            <div class="tags">
+                                <span class="tag">HTML</span>
+                                <span class="tag">CSS</span>
+                                <span class="tag">JavaScript</span>
+                            </div>
+                            <p style="margin-top:.5rem">
+                                <a href="https://github.com/thoratsagar825" target="_blank" rel="noopener">Source / Demo
+                                    ↗</a>
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </article>
+        </section>
+
+        <!-- Single row cards -->
+        <section class="grid">
+            <article class="card" id="certifications">
+                <h3>Certifications</h3>
+                <ul class="list">
+                    <li>Web Development Intern — Issued May 2024</li>
+                </ul>
+            </article>
+
+            <article class="card" id="contact">
+                <h3>Contact</h3>
+                <p>Janephal, Tal‑Vaijapur, Dist‑Chh. Sambhajinagar, Maharashtra — 431116</p>
+                <p>
+                    <a class="btn" href="mailto:thoratsagar2002@gmail.com" aria-label="Send email">✉️ Email</a>
+                    <a class="btn" href="tel:+919881060583" aria-label="Call phone">📞 Call</a>
+                    <a class="btn" href="https://www.linkedin.com/in/sagar-thorat-1a0a37370" target="_blank"
+                        rel="noopener">in LinkedIn</a>
+                    <a class="btn" href="https://github.com/thoratsagar825" target="_blank" rel="noopener"> GitHub</a>
+                </p>
+            </article>
+        </section>
+
+        <section class="card">
+            <h3>Declaration</h3>
+            <p>I hereby declare that the information provided above is true and correct to the best of my knowledge and
+                belief. I take full responsibility for the correctness of the particulars mentioned.</p>
+        </section>
+
+        <footer>
+            <div>© <span id="year"></span> Sagar Machhindra Thorat • Built with HTML & CSS</div>
+            <div class="cta-row">
+                <a class="btn" href="#" onclick="window.print(); return false;">🖨️ Print / Save as PDF</a>
+                <a class="btn" href="#top">⬆️ Back to top</a>
+            </div>
+        </footer>
+    </main>
+
+    <script>
+        // Set dynamic year in footer (no external libraries)
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
